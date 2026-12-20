@@ -1,0 +1,26 @@
+<div class="login-shell" ng-controller="LoginController">
+    <div class="login-card">
+        <div class="brand"><span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span><span>PeopleOps</span>
+        </div>
+        <h1>{{mode === 'login' ? 'Welcome back' : 'Create your account'}}</h1>
+        <p class="intro">{{mode === 'login' ? 'Sign in to manage your people and work operations.' : 'Set up the local
+            administrator account for this workspace.'}}</p>
+        <div class="alert"
+            ng-class="mode === 'login' && error.indexOf('created') < 0 ? 'alert-danger' : 'alert-success'"
+            ng-if="error">{{error}}</div>
+        <form name="loginForm" ng-submit="submit()" novalidate>
+            <div class="mb-3" ng-if="mode === 'register'"><label class="form-label">Full name</label><input
+                    class="form-control" ng-model="form.displayName" required></div>
+            <div class="mb-3" ng-if="mode === 'register'"><label class="form-label">Email</label><input
+                    class="form-control" type="email" ng-model="form.email"></div>
+            <div class="mb-3"><label class="form-label">Username</label><input class="form-control" type="text"
+                    ng-model="form.username" required autocomplete="username"></div>
+            <div class="mb-4"><label class="form-label">Password</label><input class="form-control" type="password"
+                    ng-model="form.password" required autocomplete="current-password"></div><button
+                class="btn btn-primary w-100" type="submit">{{mode === 'login' ? 'Sign in' : 'Create account'}} <i
+                    class="bi bi-arrow-right ms-1"></i></button>
+        </form><button class="btn btn-link w-100 mt-3"
+            ng-click="mode = mode === 'login' ? 'register' : 'login'; error = ''">{{mode === 'login' ? 'Create a new
+            account' : 'Back to sign in'}}</button>
+    </div>
+</div>

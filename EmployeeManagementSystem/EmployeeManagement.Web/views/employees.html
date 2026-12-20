@@ -1,0 +1,111 @@
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">People directory</div>
+        <h1>Employees</h1>
+        <p>Manage employee records and organizational details.</p>
+    </div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeModal" ng-click="open()"><i
+            class="bi bi-plus-lg me-1"></i> Add employee</button>
+</div>
+<div class="toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input class="form-control"
+            placeholder="Search by name, email or designation" ng-model="filters.search" ng-change="load()"></div>
+    <select class="form-select" style="max-width:190px" ng-model="filters.departmentId" ng-change="load()"
+        ng-options="d.departmentId as d.departmentName for d in departments">
+        <option value="">All departments</option>
+    </select><select class="form-select" style="max-width:150px" ng-model="filters.status" ng-change="load()">
+        <option value="">All statuses</option>
+        <option>Active</option>
+        <option>Inactive</option>
+        <option>OnLeave</option>
+    </select>
+</div>
+<div class="panel table-panel">
+    <table class="table" ng-if="items.length">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in items">
+                <td>
+                    <div class="person-cell"><span class="mini-avatar">{{item.fullName.charAt(0)}}</span>
+                        <div>{{item.fullName}}<small class="d-block text-muted fw-normal">{{item.email}}</small></div>
+                    </div>
+                </td>
+                <td>{{item.departmentName}}</td>
+                <td>{{item.designation}}</td>
+                <td>{{item.phoneNumber}}</td>
+                <td><span class="badge-status status-completed">{{item.status}}</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-light" data-bs-toggle="modal"
+                        data-bs-target="#employeeModal" ng-click="open(item)"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-light text-danger" ng-click="remove(item)"><i
+                            class="bi bi-trash"></i></button></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="empty-state" ng-if="!items.length"><i class="bi bi-person-plus"></i><strong>No employee records
+            found.</strong>Use Add employee to create the first record.</div>
+</div>
+<div class="modal fade" id="employeeModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{editing?'Edit employee':'Add employee'}}</h5><button class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+            <form ng-submit="save()" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger" ng-if="error">{{error}}</div>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Full name *</label><input class="form-control"
+                                ng-model="form.fullName" required></div>
+                        <div class="col-md-6"><label class="form-label">Email *</label><input class="form-control"
+                                type="email" ng-model="form.email" required></div>
+                        <div class="col-md-4"><label class="form-label">Phone number *</label><input
+                                class="form-control" ng-model="form.phoneNumber" required></div>
+                        <div class="col-md-4"><label class="form-label">Gender</label><select class="form-select"
+                                ng-model="form.gender">
+                                <option value="">Select</option>
+                                <option>Female</option>
+                                <option>Male</option>
+                                <option>Non-binary</option>
+                                <option>Prefer not to say</option>
+                            </select></div>
+                        <div class="col-md-4"><label class="form-label">Date of birth</label><input class="form-control"
+                                type="date" ng-model="form.dateOfBirth"></div>
+                        <div class="col-md-6"><label class="form-label">Department *</label><select class="form-select"
+                                ng-model="form.departmentId"
+                                ng-options="d.departmentId as d.departmentName for d in departments" required>
+                                <option value="">Select department</option>
+                            </select></div>
+                        <div class="col-md-6"><label class="form-label">Designation *</label><input class="form-control"
+                                ng-model="form.designation" required></div>
+                        <div class="col-md-4"><label class="form-label">Joining date *</label><input
+                                class="form-control" type="date" ng-model="form.joiningDate" required></div>
+                        <div class="col-md-4"><label class="form-label">Salary</label><input class="form-control"
+                                type="number" min="0" ng-model="form.salary"></div>
+                        <div class="col-md-4"><label class="form-label">Status</label><select class="form-select"
+                                ng-model="form.status">
+                                <option>Active</option>
+                                <option>Inactive</option>
+                                <option>OnLeave</option>
+                            </select></div>
+                        <div class="col-12"><label class="form-label">Address</label><textarea class="form-control"
+                                rows="2" ng-model="form.address"></textarea></div>
+                        <div class="col-12"><label class="form-label">Profile photo URL</label><input
+                                class="form-control" ng-model="form.profilePhoto" placeholder="Optional"></div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light"
+                        data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save
+                        employee</button></div>
+            </form>
+        </div>
+    </div>
+</div>

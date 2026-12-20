@@ -1,0 +1,66 @@
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Organization structure</div>
+        <h1>Departments</h1>
+        <p>Keep teams, managers, and employee counts organized.</p>
+    </div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#departmentModal" ng-click="open()"><i
+            class="bi bi-plus-lg me-1"></i> Add department</button>
+</div>
+<div class="toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input class="form-control" placeholder="Search departments"
+            ng-model="search" ng-change="load()"></div>
+</div>
+<div class="panel table-panel">
+    <table class="table" ng-if="items.length">
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Description</th>
+                <th>Manager</th>
+                <th>Employees</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in items">
+                <td><strong>{{item.departmentName}}</strong></td>
+                <td>{{item.description || '—'}}</td>
+                <td>{{item.managerName || 'Not assigned'}}</td>
+                <td>{{item.employeeCount}}</td>
+                <td><span class="badge-status status-completed">{{item.status}}</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-light" data-bs-toggle="modal"
+                        data-bs-target="#departmentModal" ng-click="open(item)"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-light text-danger" ng-click="remove(item)"><i
+                            class="bi bi-trash"></i></button></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="empty-state" ng-if="!items.length"><i class="bi bi-diagram-3"></i><strong>No department records
+            found.</strong>Add a department to start building your organization.</div>
+</div>
+<div class="modal fade" id="departmentModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{editing?'Edit department':'Add department'}}</h5><button class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+            <form ng-submit="save()">
+                <div class="modal-body">
+                    <div class="alert alert-danger" ng-if="error">{{error}}</div><label class="form-label">Department
+                        name *</label><input class="form-control mb-3" ng-model="form.departmentName" required><label
+                        class="form-label">Description</label><textarea class="form-control mb-3" rows="3"
+                        ng-model="form.description"></textarea><label class="form-label">Status</label><select
+                        class="form-select" ng-model="form.status">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light"
+                        data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

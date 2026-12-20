@@ -1,0 +1,83 @@
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Tuesday, September 15, 2026</div>
+        <h1>Good morning, {{auth.user().displayName || 'there'}}</h1>
+        <p>Here is the latest pulse from your organization.</p>
+    </div><a href="#/work" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Assign work</a>
+</div>
+<div class="alert alert-danger" ng-if="error">{{error}}</div>
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total employees</div>
+        <div class="stat-value">{{data.totalEmployees || 0}}</div>
+        <div class="stat-note"><i class="bi bi-people"></i> Active workforce</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Departments</div>
+        <div class="stat-value">{{data.totalDepartments || 0}}</div>
+        <div class="stat-note"><i class="bi bi-diagram-3"></i> Across the organization</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Assigned works</div>
+        <div class="stat-value">{{data.totalAssignedWorks || 0}}</div>
+        <div class="stat-note"><i class="bi bi-kanban"></i> All time</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">In progress</div>
+        <div class="stat-value">{{data.inProgressWorks || 0}}</div>
+        <div class="stat-note"><i class="bi bi-activity"></i> Currently active</div>
+    </div>
+</div>
+<div class="dashboard-grid">
+    <div class="panel table-panel">
+        <div class="panel-title">
+            <h2>Recently added employees</h2><a href="#/employees">View all</a>
+        </div>
+        <table class="table" ng-if="data.recentEmployees.length">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in data.recentEmployees">
+                    <td>
+                        <div class="person-cell"><span
+                                class="mini-avatar">{{item.fullName.charAt(0)}}</span>{{item.fullName}}</div>
+                    </td>
+                    <td>{{item.departmentName}}</td>
+                    <td><span class="badge-status status-completed">{{item.status}}</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" ng-if="!data.recentEmployees.length"><i class="bi bi-people"></i><strong>No employee
+                records found.</strong>Add employees to see them here.</div>
+    </div>
+    <div class="panel">
+        <div class="panel-title">
+            <h2>Work status</h2><a href="#/work">Manage</a>
+        </div>
+        <div class="chart-row"><span class="chart-label">Pending</span><span class="chart-track"><span
+                    class="chart-fill"
+                    ng-style="{'width':((data.pendingWorks/(data.totalAssignedWorks||1))*100)+'%'}"></span></span><span
+                class="chart-value">{{data.pendingWorks||0}}</span></div>
+        <div class="chart-row"><span class="chart-label">In progress</span><span class="chart-track"><span
+                    class="chart-fill" style="background:#e7a83b"
+                    ng-style="{'width':((data.inProgressWorks/(data.totalAssignedWorks||1))*100)+'%'}"></span></span><span
+                class="chart-value">{{data.inProgressWorks||0}}</span></div>
+        <div class="chart-row"><span class="chart-label">Completed</span><span class="chart-track"><span
+                    class="chart-fill" style="background:#45b878"
+                    ng-style="{'width':((data.completedWorks/(data.totalAssignedWorks||1))*100)+'%'}"></span></span><span
+                class="chart-value">{{data.completedWorks||0}}</span></div>
+        <div class="panel-title mt-4">
+            <h2>Departments</h2>
+        </div>
+        <div class="chart-row" ng-repeat="dept in data.departmentSummary"><span
+                class="chart-label">{{dept.departmentName}}</span><span class="chart-track"><span class="chart-fill"
+                    style="background:#e86f51"
+                    ng-style="{'width':((dept.employeeCount/(data.totalEmployees||1))*100)+'%'}"></span></span><span
+                class="chart-value">{{dept.employeeCount}}</span></div>
+    </div>
+</div>

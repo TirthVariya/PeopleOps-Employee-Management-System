@@ -1,0 +1,59 @@
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Employee timeline</div>
+        <h1>Work history</h1>
+        <p>Review delivery history and working days by employee.</p>
+    </div>
+</div>
+<div class="panel mb-4">
+    <div class="row g-3">
+        <div class="col-md-8"><label class="form-label">Select employee</label><select class="form-select"
+                ng-model="selected" ng-options="e as e.fullName for e in employees" ng-change="load()">
+                <option value="">Choose an employee</option>
+            </select></div>
+        <div class="col-md-4"><label class="form-label">Filter status</label><select class="form-select"
+                ng-model="filters.status" ng-change="load()">
+                <option value="">All statuses</option>
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select></div>
+    </div>
+</div>
+<div ng-if="selected">
+    <div class="metric-strip">
+        <div><small>Total assigned</small><strong>{{items.length}}</strong></div>
+        <div><small>Completed</small><strong>{{(items|filter:{status:'Completed'}).length}}</strong></div>
+        <div><small>Pending</small><strong>{{(items|filter:{status:'Pending'}).length}}</strong></div>
+        <div><small>Total working days</small><strong>{{totalDays()}}</strong></div>
+    </div>
+    <div class="panel table-panel">
+        <table class="table" ng-if="items.length">
+            <thead>
+                <tr>
+                    <th>Work</th>
+                    <th>Dates</th>
+                    <th>Duration</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in items">
+                    <td><strong>{{item.workTitle}}</strong><small class="d-block text-muted">{{item.workDescription ||
+                            'No description'}}</small></td>
+                    <td>{{item.startDate | date:'dd MMM yyyy'}}<span ng-if="item.endDate"> — {{item.endDate | date:'dd
+                            MMM yyyy'}}</span></td>
+                    <td>{{item.workDuration ? item.workDuration+' days' : 'Ongoing'}}</td>
+                    <td>{{item.priority}}</td>
+                    <td>{{item.status}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" ng-if="!items.length"><i class="bi bi-clock-history"></i><strong>No work history
+                found.</strong>This employee has no assigned work yet.</div>
+    </div>
+</div>
+<div class="panel empty-state" ng-if="!selected"><i class="bi bi-person-lines-fill"></i><strong>Select an employee to
+        view history.</strong></div>

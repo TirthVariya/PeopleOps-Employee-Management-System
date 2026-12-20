@@ -1,0 +1,28 @@
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Insights</div>
+        <h1>Reports</h1>
+        <p>Turn operational data into a clear view of performance.</p>
+    </div>
+    <div><button class="btn btn-light me-2" ng-click="export()"><i class="bi bi-download me-1"></i> Export
+            JSON</button><button class="btn btn-primary" ng-click="print()"><i class="bi bi-printer me-1"></i>
+            Print</button></div>
+</div>
+<div class="toolbar"><select class="form-select" style="max-width:270px" ng-model="kind"
+        ng-options="r.key as r.label for r in reports" ng-change="load()"></select></div>
+<div class="panel table-panel">
+    <table class="table" ng-if="rows.length">
+        <thead>
+            <tr>
+                <th ng-repeat="(key,value) in rows[0]">{{key}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="row in rows">
+                <td ng-repeat="(key,value) in row">{{value}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="empty-state" ng-if="!rows.length"><i class="bi bi-file-earmark-bar-graph"></i><strong>No report data
+            found.</strong>Reports will populate as records are added.</div>
+</div>

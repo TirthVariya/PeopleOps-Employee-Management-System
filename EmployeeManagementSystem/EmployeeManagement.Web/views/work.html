@@ -1,0 +1,115 @@
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Delivery board</div>
+        <h1>Work assignments</h1>
+        <p>Assign, track, and update work across your organization.</p>
+    </div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#workModal" ng-click="open()"><i
+            class="bi bi-plus-lg me-1"></i> Assign work</button>
+</div>
+<div class="toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input class="form-control"
+            placeholder="Search title or employee" ng-model="filters.search" ng-change="load()"></div><select
+        class="form-select" ng-model="filters.employeeId" ng-change="load()"
+        ng-options="e.employeeId as e.fullName for e in employees">
+        <option value="">All employees</option>
+    </select><select class="form-select" ng-model="filters.departmentId" ng-change="load()"
+        ng-options="d.departmentId as d.departmentName for d in departments">
+        <option value="">All departments</option>
+    </select><select class="form-select" ng-model="filters.priority" ng-change="load()">
+        <option value="">All priorities</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+        <option>Critical</option>
+    </select><select class="form-select" ng-model="filters.status" ng-change="load()">
+        <option value="">All statuses</option>
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+    </select>
+</div>
+<div class="panel table-panel">
+    <table class="table" ng-if="items.length">
+        <thead>
+            <tr>
+                <th>Work</th>
+                <th>Employee</th>
+                <th>Priority</th>
+                <th>Dates</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in items">
+                <td><strong>{{item.workTitle}}</strong><small class="d-block text-muted">{{item.workDescription || 'No
+                        description'}}</small></td>
+                <td>{{item.employeeName}}</td>
+                <td>{{item.priority}}</td>
+                <td>{{item.startDate | date:'dd MMM yyyy'}}<span ng-if="item.endDate"> — {{item.endDate | date:'dd MMM
+                        yyyy'}}</span></td>
+                <td>{{item.workDuration ? item.workDuration + ' days' : 'Ongoing'}}</td>
+                <td><span class="badge-status"
+                        ng-class="{'status-pending':item.status==='Pending','status-inprogress':item.status==='In Progress','status-completed':item.status==='Completed','status-cancelled':item.status==='Cancelled'}">{{item.status}}</span><small
+                        class="d-block text-danger" ng-if="item.overdue">Overdue</small></td>
+                <td class="text-end"><button class="btn btn-sm btn-light" data-bs-toggle="modal"
+                        data-bs-target="#workModal" ng-click="open(item)"><i class="bi bi-pencil"></i></button> <button
+                        class="btn btn-sm btn-light text-danger" ng-click="remove(item)"><i
+                            class="bi bi-trash"></i></button></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="empty-state" ng-if="!items.length"><i class="bi bi-kanban"></i><strong>No work assignments
+            found.</strong>Assign work to see it here.</div>
+</div>
+<div class="modal fade" id="workModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{editing?'Edit assignment':'Assign work'}}</h5><button class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+            <form ng-submit="save()">
+                <div class="modal-body">
+                    <div class="alert alert-danger" ng-if="error">{{error}}</div>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Employee *</label><select class="form-select"
+                                ng-model="form.employeeId" ng-options="e.employeeId as e.fullName for e in employees"
+                                required>
+                                <option value="">Choose employee</option>
+                            </select></div>
+                        <div class="col-md-6"><label class="form-label">Work title *</label><input class="form-control"
+                                ng-model="form.workTitle" required></div>
+                        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control"
+                                rows="2" ng-model="form.workDescription"></textarea></div>
+                        <div class="col-md-4"><label class="form-label">Priority</label><select class="form-select"
+                                ng-model="form.priority">
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                                <option>Critical</option>
+                            </select></div>
+                        <div class="col-md-4"><label class="form-label">Start date *</label><input class="form-control"
+                                type="date" ng-model="form.startDate" required ng-change="duration()"></div>
+                        <div class="col-md-4"><label class="form-label">End date</label><input class="form-control"
+                                type="date" ng-model="form.endDate" ng-change="duration()"></div>
+                        <div class="col-md-4"><label class="form-label">Status</label><select class="form-select"
+                                ng-model="form.status">
+                                <option>Pending</option>
+                                <option>In Progress</option>
+                                <option>Completed</option>
+                                <option>Cancelled</option>
+                            </select></div>
+                        <div class="col-md-4"><label class="form-label">Calculated duration</label>
+                            <div class="form-control bg-light">{{duration() ? duration() + ' days' : 'Ongoing'}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button
+                        class="btn btn-primary" type="submit">Save assignment</button></div>
+            </form>
+        </div>
+    </div>
+</div>

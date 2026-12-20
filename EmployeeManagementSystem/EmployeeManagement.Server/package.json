@@ -1,0 +1,14 @@
+{
+  "name": "employee-management-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js backend for the PeopleOps employee management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
